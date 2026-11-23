@@ -53,5 +53,6 @@
    }
   }
  },
- "_last_run": "2026-10-12"
+ "_last_run": "2026-11-23",
+ "_2026-11-23_note": "No companies were added to the Harmonic scout lists this run: no Harmonic list-write tool (create_company_list / add_companies_to_list) was available to the session, so the 52 main-list companies are NOT yet on the S26/F26 lists and no W27 list entry was made. A 'YC Nexus Scout — W27' list with 1 entry already exists in Harmonic but its URN and field/option URNs are not cached here; cache them when writes work again."
 }

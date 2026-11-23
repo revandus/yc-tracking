@@ -12,3 +12,6 @@ __pycache__/
 
 # yc-oss/api shallow clone used as an egress-independent fallback for the YC directory
 state/.cache/
+
+# Rendered email body, regenerated each run by scripts/md_to_email_html.py
+email.html

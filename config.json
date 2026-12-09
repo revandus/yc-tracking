@@ -979,6 +979,10 @@
         ]
       }
     },
+    "supporting_only_comment": "Regions listed here do not qualify a company on their own. They count only alongside evidence in at least one other coverage region. Australia was moved here on 2026-12-09: Australian founders with no tie to the rest of APAC are out of scope, while Australian founders who also connect to SEA/Korea/HK/Taiwan/Japan/China remain in. Scripts enforce this in registry-upsert; the rubric explains it.",
+    "supporting_only": [
+      "Australia"
+    ],
     "demonym_rules": "A demonym counts as stated nationality only when used as identity or origin ('Vietnamese founder', 'I am Taiwanese', 'Australian-born', 'born and raised in Jakarta'). It does not count when it is an ethnicity descriptor in a diaspora context ('Chinese-American', 'Korean-Canadian') or a language ('speaks Chinese'). Ambiguous phrasing goes to the proxy category with a note."
   },
   "scoring": {

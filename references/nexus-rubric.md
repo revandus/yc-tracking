@@ -1,6 +1,21 @@
 # Geographic-nexus rubric
 
-Coverage: **Southeast Asia** (Singapore, Indonesia, Vietnam, Thailand, Malaysia, Philippines, Cambodia, Myanmar, Laos, Brunei, Timor-Leste), **Korea**, **Australia**, **Hong Kong**, **Taiwan**, **Japan**, **China**. Vocabularies live in `config.json › geo.regions`.
+Coverage: **Southeast Asia** (Singapore, Indonesia, Vietnam, Thailand, Malaysia, Philippines, Cambodia, Myanmar, Laos, Brunei, Timor-Leste), **Korea**, **Hong Kong**, **Taiwan**, **Japan**, **China**, and **Australia as a supporting region only**. Vocabularies live in `config.json › geo.regions`.
+
+## Supporting-only regions
+`config.json › geo.supporting_only` lists regions that **cannot carry inclusion on their own**. They count only alongside evidence in at least one other coverage region.
+
+**Australia has been supporting-only since 2026-12-09.** An Australian founder or an Australia-based company is in scope only when someone on the team also ties to Southeast Asia, Korea, Hong Kong, Taiwan, Japan or China. Australian founders with no tie to the rest of APAC are out of scope.
+
+This applies at every criterion, A through F. A company headquartered in Sydney is **not** Confirmed via A if Australia is the only region in its evidence — it is excluded, with its Australian evidence still recorded so the decision is auditable.
+
+Worked examples:
+- Brisbane-based company, three University of Queensland founders, nothing else: **excluded**. Australia only.
+- Founder based in Sydney who also held Singapore and Hong Kong roles: **included**. Australia plus Southeast Asia and Hong Kong.
+- Australian Army service and a University of Sydney degree, plus a Singapore-located role: **included**. The Singapore role is what qualifies it; the Australian evidence supports.
+- Founder whose only non-Australian signal is a one-week summit or a single exchange term in another coverage region: that signal is a thin proxy, so it does **not** rescue the entry. Appendix.
+
+`scripts/ycscout.py` enforces this in `registry-upsert`: a record with `included: true` whose `regions` are all supporting-only is written back with `included: false`, `in_main_list: false` and `excluded_reason: "supporting_only_regions"`, and the command returns a `warning`. Do not work around the guard — if the rule should change, change `geo.supporting_only`.
 
 ## The inclusion test
 A company is included when at least one of these is true:
@@ -14,7 +29,7 @@ A company is included when at least one of these is true:
 | E | **Worked in a coverage region** or at an employer headquartered there | experience `location`, employer in `employers_hq` | Likely |
 | F | **Market or operations** in a coverage region | descriptions naming the region as customers or operations | Likely |
 
-Anything else is excluded and goes to the appendix with an empty evidence list.
+Anything else is excluded and goes to the appendix with an empty evidence list. Evidence that lands only in a supporting-only region is also excluded — see above.
 
 ## Absolute rules
 - Nationality is never inferred from a name, photo, surname or language. Criterion B needs a quotable phrase. If the phrase is an ethnicity descriptor in a diaspora context ("Korean-American", "Chinese-Canadian") or a language, it is **not** B; record it under D or E only if other facts support it, otherwise ignore.
@@ -59,4 +74,5 @@ Tiers: **Confirmed** ≥ 60 or any of A, B, C present; **Likely** 35–59 or onl
 - Founder with a Vietnamese-looking surname, MIT, US roles, US HQ, no stated origin: **excluded**, empty evidence. A name is not evidence.
 - Founder whose YC blurb says "grew up in Ho Chi Minh City", now in New York, US HQ: **Confirmed via B** (stated origin), primary reason "B · Vietnamese origin, stated in YC profile".
 - Founder with Tsinghua undergraduate and Tencent roles in Shenzhen, now in San Francisco, US HQ, no stated nationality: **Likely via D and E**, primary reason "D · Undergraduate at Tsinghua (proxy for Chinese origin)". The write-up says "proxy", not "Chinese".
-- Company HQ Sydney, both founders American by stated bio: **Confirmed via A**, reason "A · Company based in Australia"; founders' individual lines say "no personal tie stated".
+- Company HQ Sydney, both founders American by stated bio: **excluded**. Australia is supporting-only, and no other coverage region appears. Before 2026-12-09 this was Confirmed via A.
+- Company HQ Sydney, one founder previously based in Jakarta: **included**, primary reason the Southeast Asia tie; the Australian HQ is recorded as supporting evidence.

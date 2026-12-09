@@ -96,6 +96,8 @@ def geo_terms():
     rows = []
     for region, cats in CONFIG["geo"]["regions"].items():
         for cat, terms in cats.items():
+            if not isinstance(terms, list):
+                continue  # non-vocabulary keys (flags, comments) are not search terms
             for t in terms:
                 rows.append((t, cat, region))
     rows.sort(key=lambda r: -len(r[0]))
@@ -103,6 +105,21 @@ def geo_terms():
 
 
 GEO = geo_terms()
+SUPPORTING_ONLY = set(CONFIG["geo"].get("supporting_only") or [])
+
+
+def qualifying_regions(regions):
+    """Regions that can carry inclusion on their own (drops supporting-only ones)."""
+    return [r for r in (regions or []) if r not in SUPPORTING_ONLY]
+
+
+def region_qualifies(regions):
+    """True when the evidence reaches at least one region that is not supporting-only.
+
+    A supporting-only region (see config geo.supporting_only) counts only alongside
+    another coverage region. Australia alone, for example, is out of scope.
+    """
+    return bool(qualifying_regions(regions))
 
 
 def geo_hits(text, cats=None):
@@ -449,11 +466,24 @@ def cmd_registry_upsert(args):
     prev = reg.get(rec["key"], {})
     now = dt.datetime.now().isoformat(timespec="seconds")
     merged = {**prev, **rec, "first_seen": prev.get("first_seen", rec.get("first_seen", now)), "last_seen": now}
+    demoted = None
+    if merged.get("included") and not region_qualifies(merged.get("regions")):
+        demoted = {"was_included": True, "was_in_main_list": bool(merged.get("in_main_list")),
+                   "regions": list(merged.get("regions") or [])}
+        merged["included"] = False
+        merged["in_main_list"] = False
+        merged["excluded_reason"] = "supporting_only_regions"
+        merged["excluded_note"] = ("Evidence reaches only %s, which config geo.supporting_only marks as "
+                                   "non-qualifying on its own." % (", ".join(merged.get("regions") or []) or "no region"))
     merged.setdefault("fingerprint", fingerprint(merged))
     os.makedirs(STATE, exist_ok=True)
     with open(REGISTRY, "a", encoding="utf-8") as f:
         f.write(json.dumps(merged, ensure_ascii=False) + "\n")
-    out({"upserted": merged})
+    res = {"upserted": merged}
+    if demoted:
+        res["demoted"] = demoted
+        res["warning"] = ("included was forced to false: %s" % merged["excluded_note"])
+    out(res)
 
 
 def cmd_feedback(args):

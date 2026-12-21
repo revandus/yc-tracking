@@ -30,7 +30,7 @@
   "urn": "urn:harmonic:company_watchlist:d6c47470-ec7d-4eb2-b6d4-f5c52b9fbf9a",
   "console_link": "https://console.harmonic.ai/dashboard/watchlist/urn:harmonic:company_watchlist:d6c47470-ec7d-4eb2-b6d4-f5c52b9fbf9a",
   "created": "2026-09-21",
-  "entries": 20,
+  "entries": 37,
   "fields": {
    "Nexus tier": "urn:harmonic:company_list_custom_field:39681",
    "Why included": "urn:harmonic:company_list_custom_field:39682",
@@ -53,5 +53,14 @@
    }
   }
  },
- "_last_run": "2026-10-12"
+ "_last_run": "2026-12-21",
+ "W27": {
+  "urn": "urn:harmonic:company_watchlist:5547d022-aa8c-484c-8a53-82c5f3ac6425",
+  "console_link": "https://console.harmonic.ai/dashboard/watchlist/urn:harmonic:company_watchlist:5547d022-aa8c-484c-8a53-82c5f3ac6425",
+  "created": "pre-existing; first recorded in this cache 2026-12-21",
+  "entries": 5,
+  "_fields_note": "List already carried the same five fields and dropdown options as F26. Field URNs follow the pattern urn:harmonic:list_attribute:5547d022-aa8c-484c-8a53-82c5f3ac6425:<SLOT>, where F26's slots are TEXT001 'Why included', TEXT003 'Scout status', DATE000 'First reported'. Exact W27 field and option URNs were not returned by this run; re-read them with get_list_entries before the next write.",
+  "fields": {},
+  "options": {}
+ }
 }

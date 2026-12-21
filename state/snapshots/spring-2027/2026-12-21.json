@@ -1,0 +1,23 @@
+[
+ {
+  "yc_id": 31384,
+  "name": "microsandbox",
+  "yc_slug": "microsandbox",
+  "website": "https://microsandbox.dev",
+  "domain": "microsandbox.dev",
+  "hq": "Remote",
+  "one_liner": "a computer for AI agents, wherever you need it.",
+  "team_size": 3,
+  "industry": "B2B",
+  "tags": [
+   "Developer Tools",
+   "Open Source",
+   "Infrastructure"
+  ],
+  "status": "Active",
+  "launched_at": "2026-12-19",
+  "yc_url": "https://www.ycombinator.com/companies/microsandbox",
+  "long_description": "microsandbox gives AI agents isolated, portable sandboxes behind one consistent API across macOS, Linux, Windows, browsers, mobile, our cloud, and self-hosted VPC or airgapped infrastructure.\r\n\r\nAs compute becomes a commodity, AI agents should use every ounce of compute available to them without having direct access to your devices. Run an agent inside a sandbox on your laptop, browser, or phone, and move its workload to the cloud or another machine whenever a task demands heavier compute, with zero code changes.\r\n\r\nSitting at the sandbox boundary gives enterprises a bird's-eye view of everyth",
+  "hq_geo_hit": []
+ }
+]
